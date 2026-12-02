@@ -10,7 +10,7 @@ let
     nvimx.treesitter.enableAllGrammars = true;
     nvimx.preset.nix.enable = true;
     nvimx.preset.shells.enable = true;
-    plugins.coil.images.enable = true;
+    plugins.coil.thumbnails.enable = true;
   };
 in
 {

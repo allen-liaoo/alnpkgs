@@ -9,11 +9,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795032254,
-        "narHash": "sha256-HHAk0CzXTldgdbFhqMagVcyIFvWdq8Cl/EzVn4y+pKI=",
+        "lastModified": 1796184166,
+        "narHash": "sha256-IN0rg7dL8lpfHDcm84017neTbPnr795XJ2G2Hrg3TBc=",
         "owner": "allen-liaoo",
         "repo": "coil.nvim",
-        "rev": "b86722132d0c2d2e4968c9848a51d7a51b318ff2",
+        "rev": "a0fa802dcc074d18ef14886cd4bf259fc6e61cde",
         "type": "github"
       },
       "original": {
@@ -139,11 +139,11 @@
         "winresize": "winresize"
       },
       "locked": {
-        "lastModified": 1796073435,
-        "narHash": "sha256-D0h94CfQuWbcOCWwtaWFGQPaje09HRu0NbJ3MeXE0LY=",
+        "lastModified": 1796221780,
+        "narHash": "sha256-Nw4Vd5JIR0AceqsNlrLOCzwl8HPH5OTut1DaqNTsLVY=",
         "owner": "allen-liaoo",
         "repo": "nvimx",
-        "rev": "81375d2d030b61e0559836ee3e0f78a6a7c3bb32",
+        "rev": "c782cc35621f6697d11e8e265f33b54bb5c400f6",
         "type": "github"
       },
       "original": {
