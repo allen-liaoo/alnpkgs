@@ -1,6 +1,6 @@
 {
   buildPythonApplication,
-  fetchFromGitHub,
+  callPackage,
   lib,
   setuptools,
 
@@ -16,17 +16,9 @@ lib.warnIf (typst.version != typst-docs.version)
   "typst-mcp: typst (${typst.version}) and typst-docs-assets (${typst-docs.version}) version mismatch — docs may be out of sync"
 
   (
-    buildPythonApplication rec {
-      pname = "typst-mcp";
-      version = "c9a1d897712540db5d7a4147f0d648504b4fc246";
+    buildPythonApplication {
+      inherit ((callPackage ../../_sources/generated.nix { }).typst-mcp) pname version src;
       pyproject = true;
-
-      src = fetchFromGitHub {
-        owner = "johannesbrandenburger";
-        repo = pname;
-        rev = version;
-        hash = "sha256-9hvPdQZfYlHyJS8ACLnPG1n5Yxf6+tv6L0RokVVMXKY=";
-      };
 
       build-system = [ setuptools ];
 

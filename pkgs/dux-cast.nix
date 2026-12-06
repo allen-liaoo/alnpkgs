@@ -1,6 +1,6 @@
 {
   buildGoModule,
-  fetchFromGitHub,
+  callPackage,
   lib,
   makeWrapper,
 
@@ -12,6 +12,7 @@
 }:
 
 let
+  source = (callPackage ../_sources/generated.nix { }).dux-cast;
   # dlopen'd through purego, so they never show up as linked libraries
   gstLibs = [
     glib
@@ -28,16 +29,10 @@ let
   ];
 in
 buildGoModule (finalAttrs: {
-  pname = "dux-cast";
-  version = "0.2.0";
+  inherit (source) pname src;
+  version = lib.removePrefix "v" source.version;
 
-  src = fetchFromGitHub {
-    owner = "Conava";
-    repo = finalAttrs.pname;
-    rev = "v${finalAttrs.version}";
-    hash = "sha256-39pZjbktT/mFBesS089QnW01qefsQQAE4iHJb4wMeDg=";
-  };
-
+  # not managed by nvfetcher: update when the build reports a mismatch after `just update-sources`
   vendorHash = "sha256-JdnJBwV2DHo/1EZ5v6bxC1JK/5PUIZeRmjroMnZrQoQ=";
 
   env.CGO_ENABLED = 0;
@@ -49,7 +44,6 @@ buildGoModule (finalAttrs: {
   nativeBuildInputs = [ makeWrapper ];
 
   postInstall = ''
-    mv $out/bin/dux-cast $out/bin/cast-helper
     wrapProgram $out/bin/cast-helper \
       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath gstLibs} \
       --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : ${lib.makeSearchPathOutput "lib" "lib/gstreamer-1.0" gstPlugins} \

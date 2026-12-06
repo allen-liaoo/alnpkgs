@@ -7,15 +7,8 @@
 }:
 
 let
-  television = pkgs.fetchFromGitHub {
-    owner = "alexpasmantier";
-    repo = "television";
-    rev = "0.15.6";
-    hash = "sha256-vA9eUzgkfh1UEjTfswJaWe0Z20xUqx29nunPIQs7oyc=";
-    sparseCheckout = [
-      "/cable/unix"
-    ];
-  };
+  # upstream channel definitions (cable/unix), from the packaged television's own source so they match the binary
+  television = config.package.src;
   cable = c: {
     ${c} = builtins.fromTOML (builtins.readFile "${television}/cable/unix/${c}.toml");
   };

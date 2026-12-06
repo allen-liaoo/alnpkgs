@@ -1,6 +1,6 @@
 {
   buildPythonPackage,
-  fetchPypi,
+  callPackage,
   setuptools,
   hatchling,
 
@@ -16,15 +16,9 @@
   uvicorn,
 }:
 
-buildPythonPackage rec {
-  pname = "mcp";
-  version = "1.8.0";
+buildPythonPackage {
+  inherit ((callPackage ../../_sources/generated.nix { }).mcp) pname version src;
   pyproject = true;
-
-  src = fetchPypi {
-    inherit pname version;
-    hash = "sha256-Jj37cAVAtybAk/DD4EP2at7Qcw0LUfBOsKPrkAVf5Js=";
-  };
 
   build-system = [
     setuptools
