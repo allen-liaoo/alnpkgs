@@ -1,29 +1,49 @@
 {
   config,
-  lib,
-  wlib,
   pkgs,
+  wlib,
+  lib,
   ...
 }:
-
+let
+  types = lib.types;
+  yamlFmtType = wlib.types.structuredValueWith {
+    nullable = false;
+    typeName = "YAML";
+  };
+in
 {
   imports = [ wlib.modules.default ];
-
-  options.settings = lib.mkOption {
-    type = wlib.types.structuredValueWith { typeName = "YAML"; };
-    default = { };
-    description = ''
-      Content of lazygit's config.yml.
-      See <https://github.com/jesseduffield/lazygit/blob/master/docs/Config.md>
-    '';
+  options = {
+    settings = lib.mkOption {
+      type = yamlFmtType;
+      default = { };
+      description = ''
+        Content of lazygit's config.yml.
+        See <https://github.com/jesseduffield/lazygit/blob/master/docs/Config.md>
+      '';
+    };
+    configDrvOutput = lib.mkOption {
+      type = types.str;
+      default = config.outputName;
+      description = ''
+        The derivation output name the generated configuration will be output to.
+      '';
+    };
   };
-
   config = {
     package = lib.mkDefault pkgs.lazygit;
-    constructFiles.generatedConfig = {
-      relPath = "${config.binName}-config.yml";
-      content = builtins.toJSON config.settings; # JSON is valid YAML
+    flags = {
+      "--use-config-file" = lib.mkIf (config.settings != { }) config.constructFiles.generatedConfig.path;
     };
-    env.LG_CONFIG_FILE = config.constructFiles.generatedConfig.path;
+    constructFiles = {
+      generatedConfig = {
+        relPath = "${config.binName}-config.yaml";
+        content = builtins.toJSON config.settings;
+        builder = ''${pkgs.remarshal}/bin/json2yaml "$1" "$2"'';
+        output = config.configDrvOutput;
+      };
+    };
+    meta.maintainers = [ wlib.maintainers.allen-liaoo ];
   };
 }
