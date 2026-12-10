@@ -48,7 +48,11 @@
         {
           default = nixpkgs.legacyPackages.${system}.mkShell {
             # bundled tools on PATH
-            packages = with nixpkgs.lib; attrValues (filterAttrs (_: t: t != null) shell.configuration.tools);
+            packages = with nixpkgs.lib; pipe shell.configuration.tools [
+              (mapAttrs (_: t: t.package))
+              (filterAttrs (_: p: p != null))
+              attrValues
+            ];
             # only when interactive, so `nix develop -c <cmd>` still runs <cmd>
             shellHook = "[[ $- == *i* ]] && exec ${nixpkgs.lib.getExe shell}";
           };
